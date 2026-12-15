@@ -1,0 +1,337 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 780" width="420" height="780">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c0c12"/>
+      <stop offset="100%" stop-color="#14141e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1db954"/>
+      <stop offset="100%" stop-color="#1ed760"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1db954"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="lyricsClip">
+      <rect x="20" y="310" width="380" height="250" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="420" height="780" rx="24" fill="url(#bg)"/>
+
+  <!-- ===== HOME VIEW ===== -->
+  <g id="viewHome">
+    <text x="24" y="48" fill="#fff" font-family="system-ui,-apple-system,sans-serif" font-size="24" font-weight="700">Home</text>
+    <text x="24" y="74" fill="#8b8b9a" font-family="system-ui,sans-serif" font-size="13">Your library</text>
+    <g id="songList"></g>
+  </g>
+
+  <!-- ===== NOW PLAYING VIEW ===== -->
+  <g id="viewNow" opacity="0" pointer-events="none">
+    <g id="btnBack" style="cursor:pointer">
+      <rect x="12" y="18" width="40" height="40" rx="12" fill="#1a1a24"/>
+      <path d="M28,28 L22,38 L28,48" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="210" y="46" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Now Playing</text>
+    <circle cx="210" cy="150" r="78" fill="#1a1a24" stroke="#2a2a36" stroke-width="2"/>
+    <text id="npIcon" x="210" y="162" text-anchor="middle" font-size="42">🎵</text>
+    <text id="npTitle" x="210" y="260" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="20" font-weight="600">—</text>
+    <text id="npArtist" x="210" y="286" text-anchor="middle" fill="#8b8b9a" font-family="system-ui,sans-serif" font-size="14">—</text>
+    <rect x="20" y="310" width="380" height="250" rx="14" fill="#12121a" stroke="#22222e" stroke-width="1"/>
+    <g id="lyricsGroup" clip-path="url(#lyricsClip)"></g>
+  </g>
+
+  <!-- ===== PLAYLIST VIEW ===== -->
+  <g id="viewPlaylist" opacity="0" pointer-events="none">
+    <text x="24" y="48" fill="#fff" font-family="system-ui,sans-serif" font-size="24" font-weight="700">Playlist</text>
+    <text id="playlistCount" x="24" y="74" fill="#8b8b9a" font-family="system-ui,sans-serif" font-size="13">0 songs</text>
+    <g id="playlistList"></g>
+  </g>
+
+  <!-- ===== BOTTOM PLAYER BAR ===== -->
+  <rect x="0" y="640" width="420" height="140" fill="#0e0e14"/>
+  <line x1="0" y1="640" x2="420" y2="640" stroke="#1e1e28" stroke-width="1"/>
+  <circle cx="42" cy="678" r="22" fill="#1a1a24"/>
+  <text id="miniIcon" x="42" y="684" text-anchor="middle" font-size="16">🎵</text>
+  <text id="miniTitle" x="76" y="674" fill="#fff" font-family="system-ui,sans-serif" font-size="13" font-weight="600">No track</text>
+  <text id="miniArtist" x="76" y="692" fill="#8b8b9a" font-family="system-ui,sans-serif" font-size="11">—</text>
+  <rect id="barBg" x="20" y="720" width="380" height="4" rx="2" fill="#2a2a36" style="cursor:pointer"/>
+  <rect id="barFill" x="20" y="720" width="0" height="4" rx="2" fill="url(#barGrad)"/>
+  <text id="timeNow" x="20" y="742" fill="#6b6b7a" font-family="system-ui,sans-serif" font-size="10">0:00</text>
+  <text id="timeEnd" x="400" y="742" text-anchor="end" fill="#6b6b7a" font-family="system-ui,sans-serif" font-size="10">0:00</text>
+
+  <g transform="translate(210, 678)">
+    <g id="btnShuffle" style="cursor:pointer" transform="translate(-120,0)">
+      <circle r="16" fill="transparent"/>
+      <path d="M-7,-4 L-3,-4 L2,4 L6,4 M6,-4 L2,-4 L-3,4 L-7,4 M5,-6 L8,-4 L5,-2" fill="none" stroke="#8b8b9a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="shuffleIcon"/>
+    </g>
+    <g id="btnPrev" style="cursor:pointer" transform="translate(-60,0)">
+      <circle r="18" fill="#1a1a24"/>
+      <path d="M-5,-7 L-5,7 M-5,0 L6,-7 L6,7 Z" fill="#e0e0e8" transform="scale(0.8)"/>
+    </g>
+    <g id="btnPlay" style="cursor:pointer">
+      <circle r="24" fill="url(#accent)" filter="url(#glow)"/>
+      <path id="playIcon" d="M-6,-10 L12,0 L-6,10 Z" fill="#0c0c12"/>
+      <g id="pauseIcon" opacity="0">
+        <rect x="-7" y="-9" width="5" height="18" rx="1.5" fill="#0c0c12"/>
+        <rect x="2" y="-9" width="5" height="18" rx="1.5" fill="#0c0c12"/>
+      </g>
+    </g>
+    <g id="btnNext" style="cursor:pointer" transform="translate(60,0)">
+      <circle r="18" fill="#1a1a24"/>
+      <path d="M5,-7 L5,7 M5,0 L-6,-7 L-6,7 Z" fill="#e0e0e8" transform="scale(0.8)"/>
+    </g>
+    <g id="btnLoop" style="cursor:pointer" transform="translate(120,0)">
+      <circle r="16" fill="transparent"/>
+      <path d="M-6,-3 A7,7 0 1,1 -6,3 M-6,-3 L-3,-5 M-6,-3 L-3,-1" fill="none" stroke="#8b8b9a" stroke-width="1.6" stroke-linecap="round" id="loopIcon"/>
+    </g>
+  </g>
+
+  <!-- Bottom nav -->
+  <g id="nav" font-family="system-ui,sans-serif" font-size="11">
+    <g id="navHome" style="cursor:pointer">
+      <rect x="30" y="755" width="80" height="20" fill="transparent"/>
+      <text x="70" y="770" text-anchor="middle" fill="#1db954" id="navHomeText">Home</text>
+    </g>
+    <g id="navPlaylist" style="cursor:pointer">
+      <rect x="170" y="755" width="80" height="20" fill="transparent"/>
+      <text x="210" y="770" text-anchor="middle" fill="#8b8b9a" id="navPlaylistText">Playlist</text>
+    </g>
+    <g id="navNow" style="cursor:pointer">
+      <rect x="310" y="755" width="80" height="20" fill="transparent"/>
+      <text x="350" y="770" text-anchor="middle" fill="#8b8b9a" id="navNowText">Playing</text>
+    </g>
+  </g>
+
+  <foreignObject width="0" height="0">
+    <div xmlns="http://www.w3.org/1999/xhtml">
+      <audio id="audio" preload="metadata"></audio>
+    </div>
+  </foreignObject>
+
+  <script type="text/javascript"><![CDATA[
+    const library = [
+      {id:1, title:"SoundHelix Song 1", artist:"T. Gummer", src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", icon:"🎹",
+       lyrics:[{t:0,text:"♪ instrumental"},{t:8,text:"Welcome to the player"},{t:16,text:"Click any song on Home"},{t:24,text:"Add tracks to your playlist"},{t:34,text:"Shuffle & loop supported"},{t:45,text:"Lyrics highlight in time"}]},
+      {id:2, title:"SoundHelix Song 2", artist:"T. Gummer", src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3", icon:"🎸",
+       lyrics:[{t:0,text:"Second track"},{t:10,text:"Seek with the progress bar"},{t:20,text:"Use the bottom controls"},{t:32,text:"Switch views anytime"}]},
+      {id:3, title:"SoundHelix Song 3", artist:"T. Gummer", src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3", icon:"🥁",
+       lyrics:[{t:0,text:"Third demo song"},{t:12,text:"Replace these with your files"},{t:24,text:"Just edit the library array"}]},
+      {id:4, title:"SoundHelix Song 4", artist:"T. Gummer", src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3", icon:"🎻",
+       lyrics:[{t:0,text:"Fourth track ready"},{t:15,text:"Playlist, shuffle, loop"}]},
+      {id:5, title:"SoundHelix Song 5", artist:"T. Gummer", src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3", icon:"🎺",
+       lyrics:[{t:0,text:"Last demo track"},{t:10,text:"Have fun building your list"}]}
+    ];
+
+    let current = null, queue = [], queueIndex = -1, isPlaying = false, isSeeking = false;
+    let shuffleOn = false, loopMode = 0, view = "home", lyricEls = [], activeLyric = -1;
+
+    const audio = document.getElementById("audio");
+    const barBg = document.getElementById("barBg");
+    const barFill = document.getElementById("barFill");
+    const timeNow = document.getElementById("timeNow");
+    const timeEnd = document.getElementById("timeEnd");
+    const playIcon = document.getElementById("playIcon");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const shuffleIcon = document.getElementById("shuffleIcon");
+    const loopIcon = document.getElementById("loopIcon");
+    const miniIcon = document.getElementById("miniIcon");
+    const miniTitle = document.getElementById("miniTitle");
+    const miniArtist = document.getElementById("miniArtist");
+    const npIcon = document.getElementById("npIcon");
+    const npTitle = document.getElementById("npTitle");
+    const npArtist = document.getElementById("npArtist");
+    const lyricsGroup = document.getElementById("lyricsGroup");
+    const songList = document.getElementById("songList");
+    const playlistList = document.getElementById("playlistList");
+    const playlistCount = document.getElementById("playlistCount");
+
+    function fmt(s) {
+      if (!isFinite(s)) return "0:00";
+      const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+      return m + ":" + String(sec).padStart(2, "0");
+    }
+    function setPlaying(v) {
+      isPlaying = v;
+      playIcon.setAttribute("opacity", v ? "0" : "1");
+      pauseIcon.setAttribute("opacity", v ? "1" : "0");
+    }
+    function showView(name) {
+      view = name;
+      ["home","now","playlist"].forEach(v => {
+        const el = document.getElementById("view" + v.charAt(0).toUpperCase() + v.slice(1));
+        el.setAttribute("opacity", name === v ? "1" : "0");
+        el.setAttribute("pointer-events", name === v ? "all" : "none");
+      });
+      document.getElementById("navHomeText").setAttribute("fill", name === "home" ? "#1db954" : "#8b8b9a");
+      document.getElementById("navPlaylistText").setAttribute("fill", name === "playlist" ? "#1db954" : "#8b8b9a");
+      document.getElementById("navNowText").setAttribute("fill", name === "now" ? "#1db954" : "#8b8b9a");
+    }
+    function updateMini() {
+      if (!current) return;
+      miniIcon.textContent = current.icon || "🎵";
+      miniTitle.textContent = current.title.length > 22 ? current.title.slice(0,20)+"…" : current.title;
+      miniArtist.textContent = current.artist;
+      npIcon.textContent = current.icon || "🎵";
+      npTitle.textContent = current.title;
+      npArtist.textContent = current.artist;
+    }
+    function buildLyrics(lines) {
+      lyricsGroup.innerHTML = "";
+      lyricEls = []; activeLyric = -1;
+      (lines||[]).forEach((l,i) => {
+        const el = document.createElementNS("http://www.w3.org/2000/svg","text");
+        el.setAttribute("x","210"); el.setAttribute("y", 350 + i*34);
+        el.setAttribute("text-anchor","middle"); el.setAttribute("fill","#55556a");
+        el.setAttribute("font-family","system-ui,sans-serif"); el.setAttribute("font-size","15");
+        el.textContent = l.text;
+        lyricsGroup.appendChild(el);
+        lyricEls.push({el, t:l.t});
+      });
+    }
+    function highlightLyrics() {
+      if (!lyricEls.length) return;
+      const t = audio.currentTime; let idx = -1;
+      for (let i=0;i<lyricEls.length;i++) { if (lyricEls[i].t <= t) idx=i; else break; }
+      if (idx === activeLyric) return;
+      activeLyric = idx;
+      lyricEls.forEach((l,i) => {
+        if (i===idx) { l.el.setAttribute("fill","#fff"); l.el.setAttribute("font-weight","600"); l.el.setAttribute("font-size","16"); }
+        else { l.el.setAttribute("fill", Math.abs(i-idx)===1 ? "#9a9aaa" : "#4a4a5c"); l.el.setAttribute("font-weight","400"); l.el.setAttribute("font-size","15"); }
+      });
+      if (idx>=0) lyricsGroup.setAttribute("transform", `translate(0,${-Math.max(0,(idx-2)*34)}`);
+    }
+    function playTrack(track, fromQueue=false) {
+      current = track;
+      if (!fromQueue) {
+        queueIndex = queue.findIndex(t => t.id === track.id);
+        if (queueIndex === -1) { queue.push(track); queueIndex = queue.length-1; renderPlaylist(); }
+      }
+      audio.src = track.src;
+      updateMini(); buildLyrics(track.lyrics||[]);
+      audio.load();
+      audio.play().then(()=>setPlaying(true)).catch(()=>{});
+      showView("now");
+    }
+    function nextTrack() {
+      if (!queue.length) return;
+      if (loopMode === 1) { audio.currentTime=0; audio.play(); return; }
+      if (shuffleOn) {
+        let n; do { n = Math.floor(Math.random()*queue.length); } while (n===queueIndex && queue.length>1);
+        queueIndex = n;
+      } else {
+        queueIndex = (queueIndex+1) % queue.length;
+        if (queueIndex===0 && loopMode!==2) { setPlaying(false); return; }
+      }
+      playTrack(queue[queueIndex], true);
+    }
+    function prevTrack() {
+      if (audio.currentTime > 3) { audio.currentTime=0; return; }
+      if (!queue.length) return;
+      queueIndex = (queueIndex-1+queue.length)%queue.length;
+      playTrack(queue[queueIndex], true);
+    }
+    function renderHome() {
+      songList.innerHTML = "";
+      library.forEach((t,i) => {
+        const y = 100 + i*72;
+        const row = document.createElementNS("http://www.w3.org/2000/svg","g");
+        row.style.cursor = "pointer";
+        const bg = document.createElementNS("http://www.w3.org/2000/svg","rect");
+        bg.setAttribute("x","16"); bg.setAttribute("y",y); bg.setAttribute("width","388"); bg.setAttribute("height","64");
+        bg.setAttribute("rx","12"); bg.setAttribute("fill","#16161f");
+        bg.addEventListener("mouseenter",()=>bg.setAttribute("fill","#1c1c28"));
+        bg.addEventListener("mouseleave",()=>bg.setAttribute("fill","#16161f"));
+        const icon = document.createElementNS("http://www.w3.org/2000/svg","text");
+        icon.setAttribute("x","44"); icon.setAttribute("y",y+38); icon.setAttribute("text-anchor","middle"); icon.setAttribute("font-size","22"); icon.textContent=t.icon||"🎵";
+        const title = document.createElementNS("http://www.w3.org/2000/svg","text");
+        title.setAttribute("x","78"); title.setAttribute("y",y+28); title.setAttribute("fill","#fff"); title.setAttribute("font-family","system-ui,sans-serif"); title.setAttribute("font-size","15"); title.setAttribute("font-weight","600"); title.textContent=t.title;
+        const artist = document.createElementNS("http://www.w3.org/2000/svg","text");
+        artist.setAttribute("x","78"); artist.setAttribute("y",y+48); artist.setAttribute("fill","#8b8b9a"); artist.setAttribute("font-family","system-ui,sans-serif"); artist.setAttribute("font-size","12"); artist.textContent=t.artist;
+        const addBtn = document.createElementNS("http://www.w3.org/2000/svg","g");
+        addBtn.style.cursor="pointer";
+        const ac = document.createElementNS("http://www.w3.org/2000/svg","circle");
+        ac.setAttribute("cx","370"); ac.setAttribute("cy",y+32); ac.setAttribute("r","14"); ac.setAttribute("fill","#1db954");
+        const ap = document.createElementNS("http://www.w3.org/2000/svg","path");
+        ap.setAttribute("d",`M370,${y+26} L370,${y+38} M364,${y+32} L376,${y+32}`); ap.setAttribute("stroke","#0c0c12"); ap.setAttribute("stroke-width","2.2"); ap.setAttribute("stroke-linecap","round");
+        addBtn.appendChild(ac); addBtn.appendChild(ap);
+        addBtn.addEventListener("click", e => { e.stopPropagation(); if (!queue.find(q=>q.id===t.id)) { queue.push(t); renderPlaylist(); } });
+        row.appendChild(bg); row.appendChild(icon); row.appendChild(title); row.appendChild(artist); row.appendChild(addBtn);
+        row.addEventListener("click", () => playTrack(t));
+        songList.appendChild(row);
+      });
+    }
+    function renderPlaylist() {
+      playlistList.innerHTML = "";
+      playlistCount.textContent = queue.length + (queue.length===1 ? " song" : " songs");
+      queue.forEach((t,i) => {
+        const y = 100 + i*64;
+        const row = document.createElementNS("http://www.w3.org/2000/svg","g");
+        row.style.cursor="pointer";
+        const bg = document.createElementNS("http://www.w3.org/2000/svg","rect");
+        bg.setAttribute("x","16"); bg.setAttribute("y",y); bg.setAttribute("width","388"); bg.setAttribute("height","56");
+        bg.setAttribute("rx","10"); bg.setAttribute("fill", i===queueIndex ? "#1a2e22" : "#16161f");
+        const num = document.createElementNS("http://www.w3.org/2000/svg","text");
+        num.setAttribute("x","36"); num.setAttribute("y",y+34); num.setAttribute("fill","#6b6b7a"); num.setAttribute("font-family","system-ui,sans-serif"); num.setAttribute("font-size","13"); num.textContent=(i+1);
+        const title = document.createElementNS("http://www.w3.org/2000/svg","text");
+        title.setAttribute("x","60"); title.setAttribute("y",y+26); title.setAttribute("fill","#fff"); title.setAttribute("font-family","system-ui,sans-serif"); title.setAttribute("font-size","14"); title.setAttribute("font-weight","600"); title.textContent=t.title;
+        const artist = document.createElementNS("http://www.w3.org/2000/svg","text");
+        artist.setAttribute("x","60"); artist.setAttribute("y",y+44); artist.setAttribute("fill","#8b8b9a"); artist.setAttribute("font-family","system-ui,sans-serif"); artist.setAttribute("font-size","12"); artist.textContent=t.artist;
+        const rm = document.createElementNS("http://www.w3.org/2000/svg","text");
+        rm.setAttribute("x","380"); rm.setAttribute("y",y+36); rm.setAttribute("text-anchor","middle"); rm.setAttribute("fill","#6b6b7a"); rm.setAttribute("font-size","18"); rm.textContent="×";
+        rm.style.cursor="pointer";
+        rm.addEventListener("click", e => { e.stopPropagation(); queue.splice(i,1); if (queueIndex>=queue.length) queueIndex=queue.length-1; renderPlaylist(); });
+        row.appendChild(bg); row.appendChild(num); row.appendChild(title); row.appendChild(artist); row.appendChild(rm);
+        row.addEventListener("click", () => { queueIndex=i; playTrack(t,true); });
+        playlistList.appendChild(row);
+      });
+    }
+
+    document.getElementById("btnPlay").addEventListener("click", () => {
+      if (!current) { if (library.length) playTrack(library[0]); return; }
+      if (audio.paused) audio.play().then(()=>setPlaying(true)); else { audio.pause(); setPlaying(false); }
+    });
+    document.getElementById("btnPrev").addEventListener("click", prevTrack);
+    document.getElementById("btnNext").addEventListener("click", nextTrack);
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      shuffleOn = !shuffleOn;
+      shuffleIcon.setAttribute("stroke", shuffleOn ? "#1db954" : "#8b8b9a");
+    });
+    document.getElementById("btnLoop").addEventListener("click", () => {
+      loopMode = (loopMode + 1) % 3;
+      loopIcon.setAttribute("stroke", loopMode ? "#1db954" : "#8b8b9a");
+    });
+    document.getElementById("btnBack").addEventListener("click", () => showView("home"));
+    document.getElementById("navHome").addEventListener("click", () => showView("home"));
+    document.getElementById("navPlaylist").addEventListener("click", () => { renderPlaylist(); showView("playlist"); });
+    document.getElementById("navNow").addEventListener("click", () => showView("now"));
+
+    function seek(e) {
+      const rect = barBg.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      if (audio.duration) { audio.currentTime = ratio * audio.duration; updateBar(); highlightLyrics(); }
+    }
+    barBg.addEventListener("click", seek);
+    window.addEventListener("mousemove", e => { if (isSeeking) seek(e); });
+    window.addEventListener("mouseup", () => isSeeking = false);
+
+    function updateBar() {
+      if (isSeeking || !audio.duration) return;
+      barFill.setAttribute("width", 380 * (audio.currentTime / audio.duration));
+      timeNow.textContent = fmt(audio.currentTime);
+    }
+    audio.addEventListener("loadedmetadata", () => timeEnd.textContent = fmt(audio.duration));
+    audio.addEventListener("timeupdate", () => { updateBar(); highlightLyrics(); });
+    audio.addEventListener("ended", nextTrack);
+    audio.addEventListener("play", () => setPlaying(true));
+    audio.addEventListener("pause", () => setPlaying(false));
+
+    renderHome();
+    showView("home");
+  ]]></script>
+</svg>
