@@ -116,16 +116,30 @@
 
   <script type="text/javascript"><![CDATA[
     const library = [
-      {id:1, title:"SoundHelix Song 1", artist:"T. Gummer", src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", icon:"🎹",
-       lyrics:[{t:0,text:"♪ instrumental"},{t:8,text:"Welcome to the player"},{t:16,text:"Click any song on Home"},{t:24,text:"Add tracks to your playlist"},{t:34,text:"Shuffle & loop supported"},{t:45,text:"Lyrics highlight in time"}]},
-      {id:2, title:"SoundHelix Song 2", artist:"T. Gummer", src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3", icon:"🎸",
-       lyrics:[{t:0,text:"Second track"},{t:10,text:"Seek with the progress bar"},{t:20,text:"Use the bottom controls"},{t:32,text:"Switch views anytime"}]},
-      {id:3, title:"SoundHelix Song 3", artist:"T. Gummer", src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3", icon:"🥁",
-       lyrics:[{t:0,text:"Third demo song"},{t:12,text:"Replace these with your files"},{t:24,text:"Just edit the library array"}]},
-      {id:4, title:"SoundHelix Song 4", artist:"T. Gummer", src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3", icon:"🎻",
-       lyrics:[{t:0,text:"Fourth track ready"},{t:15,text:"Playlist, shuffle, loop"}]},
-      {id:5, title:"SoundHelix Song 5", artist:"T. Gummer", src:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3", icon:"🎺",
-       lyrics:[{t:0,text:"Last demo track"},{t:10,text:"Have fun building your list"}]}
+      {
+        id: 1,
+        title: "Make No Sense",
+        artist: "YoungBoy Never Broke Again",
+        src: "https://raw.githubusercontent.com/weumueweumueweum/musicisum/main/artists/YoungBoy%20Never%20Broke%20Again/AI%20YoungBoy%202/Make-No-Sense.mp3",
+        icon: "🎤",
+        lyrics: [
+          {t: 0, text: "♪ Make No Sense"},
+          {t: 3, text: "AI YoungBoy 2"},
+          {t: 8, text: "Lyrics not shown (copyright)"}
+        ]
+      },
+      {
+        id: 2,
+        title: "SoundHelix Song 1",
+        artist: "T. Gummer",
+        src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+        icon: "🎹",
+        lyrics: [
+          {t:0, text:"♪ demo track"},
+          {t:10, text:"Click songs on Home"},
+          {t:20, text:"Add to playlist with +"}
+        ]
+      }
     ];
 
     let current = null, queue = [], queueIndex = -1, isPlaying = false, isSeeking = false;
